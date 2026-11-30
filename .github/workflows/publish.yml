@@ -1,0 +1,39 @@
+# Publishes Fajfield.Reports to nuget.org with Trusted Publishing (no API key stored anywhere).
+# Runs when you push a tag like v0.1.0, or by hand from the Actions tab.
+# One-time setup on nuget.org: avatar → Trusted Publishing → Create policy:
+#   repository owner: Fajfield · repository: fajfield-reports-dotnet · workflow file: publish.yml
+# and add a repository variable NUGET_USER (Settings → Secrets and variables → Actions → Variables)
+# with your nuget.org username (the profile name, not your email).
+name: Publish to NuGet
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the job ask GitHub for the OIDC token nuget.org trusts
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # Builds both targets for real: netstandard2.0 (.NET Framework 4.6.1+) and net8.0.
+      - name: Build and pack
+        run: dotnet pack src/Fajfield.Reports -c Release -o out
+
+      - name: Get a short-lived nuget.org key
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push
+        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

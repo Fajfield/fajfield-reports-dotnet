@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A plain console test runner (no test packages needed). Starts a real report server and checks the client.
+       Run it with the path to a fajfield-reports-server checkout as the argument (see README). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Fajfield.Reports/*.cs" />
+  </ItemGroup>
+</Project>

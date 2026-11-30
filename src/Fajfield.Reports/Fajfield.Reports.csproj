@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- netstandard2.0 covers .NET Framework 4.6.1+ (classic ERPs); net8.0 for current .NET. No package dependencies. -->
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Fajfield.Reports</RootNamespace>
+    <PackageId>Fajfield.Reports</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Fajfield</Authors>
+    <Company>Fajfield</Company>
+    <Description>Render invoices, statements and multi-page reports from Fajfield templates (.fjt) to PDF from .NET, through a self-hosted Fajfield report server. An RDLC / Crystal Reports alternative that runs anywhere. Works on .NET Framework 4.6.1+ and .NET 6/8+. No dependencies.</Description>
+    <PackageTags>pdf;report;reports;invoice;rdlc;crystal-reports;report-builder;erp;aspnet</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://fajfield.com/developers/reports/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Fajfield/fajfield-reports-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
